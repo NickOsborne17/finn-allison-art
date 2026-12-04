@@ -1,0 +1,537 @@
+---
+import {
+	getAllTermsForEntries,
+	getEmDashCollection,
+	getTaxonomyTermsWithCacheHint,
+} from "emdash";
+import Base from "../../layouts/Base.astro";
+import GalleryCard from "../../components/GalleryCard.astro";
+import { PROJECT_TAXONOMIES, projectTermLabels } from "../../lib/site";
+import {
+	FILTER_PARAMS,
+	TYPE_ORDER,
+	countIf,
+	countLabel,
+	matches,
+	readSelection,
+	refineCount,
+	type FilterParam,
+	type ProjectTerms,
+} from "../../lib/gallery-filter";
+
+const [result, ...termResults] = await Promise.all([
+	getEmDashCollection("projects", { orderBy: { sort_order: "asc" }, limit: 200 }),
+	...PROJECT_TAXONOMIES.map((t) => getTaxonomyTermsWithCacheHint(t.name, { includeCounts: false })),
+]);
+if (result.error) return new Response("Could not load the gallery", { status: 500 });
+const projects = result.entries;
+
+const termsByEntry = projects.length
+	? await getAllTermsForEntries(
+			"projects",
+			projects.map((p) => p.data.id),
+		)
+	: new Map();
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(result.cacheHint);
+	for (const r of termResults) Astro.cache.set(r.cacheHint);
+}
+
+// Each project's term slugs, keyed by query parameter.
+const projectTerms: ProjectTerms[] = projects.map((p) => {
+	const terms = termsByEntry.get(p.data.id) ?? {};
+	return Object.fromEntries(
+		PROJECT_TAXONOMIES.map((t) => [t.param, (terms[t.name] ?? []).map((term: { slug: string }) => term.slug)]),
+	) as ProjectTerms;
+});
+
+const taxonomies = PROJECT_TAXONOMIES.map((t, i) => ({ ...t, terms: termResults[i].data }));
+const byParam = Object.fromEntries(taxonomies.map((t) => [t.param, t])) as Record<
+	FilterParam,
+	(typeof taxonomies)[number]
+>;
+
+// Type line: only types in use, in the preferred order, then any others.
+const typeRank = (slug: string) => {
+	const i = TYPE_ORDER.indexOf(slug);
+	return i === -1 ? TYPE_ORDER.length : i;
+};
+const types = byParam.type.terms
+	.filter((term) => projectTerms.some((p) => p.type.includes(term.slug)))
+	.sort((a, b) => typeRank(a.slug) - typeRank(b.slug));
+const refine = (["subject", "stage", "media"] as const).map((param) => byParam[param]);
+
+// Initial state from the URL, so shared links render already filtered.
+const valid = Object.fromEntries(
+	taxonomies.map((t) => [t.param, new Set(t.terms.map((term) => term.slug))]),
+) as Record<FilterParam, Set<string>>;
+const selection = readSelection(Astro.url.searchParams, valid);
+const visible = projectTerms.map((p) => matches(p, selection));
+const count = visible.filter(Boolean).length;
+const refined = refineCount(selection);
+
+const labelOf = (param: FilterParam, slug: string) =>
+	byParam[param].terms.find((term) => term.slug === slug)?.label ?? slug;
+const summary = FILTER_PARAMS.flatMap((param) => {
+	const slug = selection[param];
+	return slug ? [labelOf(param, slug)] : [];
+}).join(" + ");
+
+const isDisabled = (param: FilterParam, slug: string) =>
+	selection[param] !== slug && countIf(projectTerms, selection, param, slug) === 0;
+---
+
+<Base title="Gallery" description="Concept art, illustration, narrative and study work by Finn Allison.">
+	<h1 class="visually-hidden">Gallery</h1>
+
+	<section class="filters" aria-label="Filter projects" data-filters>
+		<div class="flt">
+			<div class="flt-types" role="group" aria-label="Type">
+				<button type="button" class="tlb" data-param="type" data-value="" aria-pressed={!selection.type}>
+					All
+				</button>
+				{
+					types.map((term) => (
+						<>
+							<span class="flt-sep" aria-hidden="true">/</span>
+							<button
+								type="button"
+								class="tlb"
+								data-param="type"
+								data-value={term.slug}
+								data-label={term.label}
+								aria-pressed={selection.type === term.slug}
+								disabled={isDisabled("type", term.slug)}
+							>
+								{term.label}
+							</button>
+						</>
+					))
+				}
+			</div>
+			<div class="flt-meta">
+				<p class="count" aria-live="polite" data-count>{countLabel(count)}</p>
+				<button
+					type="button"
+					class="tlb refine"
+					aria-expanded="false"
+					aria-controls="refine-panel"
+					data-refine
+				>
+					<span data-refine-label>{refined ? `Refine (${refined})` : "Refine"}</span>
+					<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M6 9l6 6 6-6" />
+					</svg>
+				</button>
+			</div>
+		</div>
+
+		<div id="refine-panel" class="refine-panel" hidden>
+			{
+				refine.map((t) => (
+					<div class="refine-col">
+						<h3>{t.label}</h3>
+						<div class="opts" role="group" aria-label={t.label}>
+							<button type="button" class="opt" data-param={t.param} data-value="" aria-pressed={!selection[t.param]}>
+								Any
+							</button>
+							{t.terms.map((term) => (
+								<button
+									type="button"
+									class="opt"
+									data-param={t.param}
+									data-value={term.slug}
+									data-label={term.label}
+									aria-pressed={selection[t.param] === term.slug}
+									disabled={isDisabled(t.param, term.slug)}
+								>
+									{term.label}
+								</button>
+							))}
+						</div>
+					</div>
+				))
+			}
+			<div class="refine-clear">
+				<button type="button" class="clear" data-clear-refine>Clear</button>
+			</div>
+		</div>
+
+		<p class="summary" data-summary hidden={!summary}>Showing: <span data-summary-text>{summary}</span></p>
+	</section>
+
+	<div class="container feed">
+		<div class="grid">
+			{
+				projects.map((project, i) => (
+					<div
+						class="cell"
+						data-type={projectTerms[i].type.join(" ")}
+						data-subject={projectTerms[i].subject.join(" ")}
+						data-stage={projectTerms[i].stage.join(" ")}
+						data-media={projectTerms[i].media.join(" ")}
+						hidden={!visible[i]}
+					>
+						<GalleryCard
+							title={project.data.title}
+							href={`/gallery/${project.id}/`}
+							thumbnail={project.data.thumbnail}
+							tags={projectTermLabels(termsByEntry.get(project.data.id))}
+							edit={project.edit}
+							priority={i < 3}
+						/>
+					</div>
+				))
+			}
+		</div>
+		<p class="empty" data-empty hidden={count > 0}>
+			No projects match these filters. <a href="/gallery/" data-clear-all>Clear filters</a>
+		</p>
+	</div>
+</Base>
+
+<script>
+	import {
+		FILTER_PARAMS,
+		REFINE_PARAMS,
+		countIf,
+		countLabel,
+		matches,
+		readSelection,
+		refineCount,
+		toQuery,
+		type FilterParam,
+		type ProjectTerms,
+		type Selection,
+	} from "../../lib/gallery-filter";
+
+	const root = document.querySelector<HTMLElement>("[data-filters]");
+	if (root) {
+		const cells = [...document.querySelectorAll<HTMLElement>(".grid > .cell")];
+		const options = [...root.querySelectorAll<HTMLButtonElement>("button[data-param]")];
+		const refineButton = root.querySelector<HTMLButtonElement>("[data-refine]")!;
+		const refineLabel = root.querySelector<HTMLElement>("[data-refine-label]")!;
+		const panel = root.querySelector<HTMLElement>("#refine-panel")!;
+		const countEl = root.querySelector<HTMLElement>("[data-count]")!;
+		const summaryEl = root.querySelector<HTMLElement>("[data-summary]")!;
+		const summaryText = root.querySelector<HTMLElement>("[data-summary-text]")!;
+		const emptyEl = document.querySelector<HTMLElement>("[data-empty]")!;
+
+		const projects: ProjectTerms[] = cells.map((cell) => {
+			const terms = {} as ProjectTerms;
+			for (const param of FILTER_PARAMS) {
+				terms[param] = (cell.dataset[param] ?? "").split(" ").filter(Boolean);
+			}
+			return terms;
+		});
+
+		// Valid slugs and display labels, from the rendered buttons.
+		const valid = Object.fromEntries(FILTER_PARAMS.map((p) => [p, new Set<string>()])) as Record<
+			FilterParam,
+			Set<string>
+		>;
+		const labels = new Map<string, string>();
+		for (const button of options) {
+			const param = button.dataset.param as FilterParam;
+			const value = button.dataset.value ?? "";
+			if (!value) continue;
+			valid[param].add(value);
+			labels.set(`${param}:${value}`, button.dataset.label ?? value);
+		}
+
+		let selection: Selection = readSelection(new URLSearchParams(location.search), valid);
+
+		const render = () => {
+			let count = 0;
+			cells.forEach((cell, i) => {
+				const show = matches(projects[i], selection);
+				cell.hidden = !show;
+				if (show) count++;
+			});
+
+			for (const button of options) {
+				const param = button.dataset.param as FilterParam;
+				const value = button.dataset.value ?? "";
+				const selected = (selection[param] ?? "") === value;
+				button.setAttribute("aria-pressed", String(selected));
+				// "All" / "Any" always stay available.
+				button.disabled = !!value && !selected && countIf(projects, selection, param, value) === 0;
+			}
+
+			const text = countLabel(count);
+			if (countEl.textContent !== text) countEl.textContent = text;
+
+			const refined = refineCount(selection);
+			refineLabel.textContent = refined ? `Refine (${refined})` : "Refine";
+
+			const summary = FILTER_PARAMS.flatMap((param) => {
+				const value = selection[param];
+				return value ? [labels.get(`${param}:${value}`) ?? value] : [];
+			}).join(" + ");
+			summaryText.textContent = summary;
+			summaryEl.hidden = !summary;
+
+			emptyEl.hidden = count > 0;
+		};
+
+		const commit = (next: Selection) => {
+			selection = next;
+			const url = `${location.pathname}${toQuery(selection)}`;
+			if (url !== `${location.pathname}${location.search}`) history.pushState(null, "", url);
+			render();
+		};
+
+		const setPanel = (open: boolean) => {
+			panel.hidden = !open;
+			refineButton.setAttribute("aria-expanded", String(open));
+		};
+
+		root.addEventListener("click", (event) => {
+			const target = event.target as Element;
+
+			const option = target.closest<HTMLButtonElement>("button[data-param]");
+			if (option) {
+				const param = option.dataset.param as FilterParam;
+				commit({ ...selection, [param]: option.dataset.value || undefined });
+				return;
+			}
+			if (target.closest("[data-refine]")) {
+				setPanel(refineButton.getAttribute("aria-expanded") !== "true");
+				return;
+			}
+			if (target.closest("[data-clear-refine]")) {
+				const next = { ...selection };
+				for (const param of REFINE_PARAMS) delete next[param];
+				commit(next);
+			}
+		});
+
+		document.querySelector("[data-clear-all]")?.addEventListener("click", (event) => {
+			event.preventDefault();
+			commit({});
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape" && refineButton.getAttribute("aria-expanded") === "true") {
+				setPanel(false);
+				refineButton.focus();
+			}
+		});
+
+		window.addEventListener("popstate", () => {
+			selection = readSelection(new URLSearchParams(location.search), valid);
+			render();
+		});
+
+		render();
+	}
+</script>
+
+<style>
+	.filters {
+		/* Leave room under the overhanging nav logo. */
+		padding: 50px var(--gutter) 0;
+	}
+
+	/* Filter line: type options left, count + Refine right. */
+	.flt {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 20px;
+		max-width: 1100px;
+		margin-inline: auto;
+		padding-block: 22px;
+		border-block: 1px solid var(--color-filter);
+	}
+	.flt-types {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 14px;
+	}
+	.flt-sep {
+		color: var(--color-filter);
+	}
+	.flt-meta {
+		display: flex;
+		align-items: baseline;
+		gap: 20px;
+	}
+	.tlb {
+		min-height: 32px;
+		padding: 6px 0 4px;
+		border: 0;
+		border-bottom: 2px solid transparent;
+		background: transparent;
+		color: var(--color-muted);
+		font: inherit;
+		font-size: 15px;
+		letter-spacing: 2.5px;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+	.tlb:hover {
+		color: var(--color-text);
+	}
+	.tlb[aria-pressed="true"] {
+		color: var(--color-text);
+		border-bottom-color: var(--color-text);
+	}
+	.tlb:disabled,
+	.opt:disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+	.tlb:disabled:hover {
+		color: var(--color-muted);
+	}
+	.count {
+		font-size: 14px;
+		letter-spacing: 1.5px;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+	.refine {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--color-text);
+	}
+	.refine svg {
+		transition: transform 0.2s;
+	}
+	.refine[aria-expanded="true"] svg {
+		transform: rotate(180deg);
+	}
+
+	/* Refine panel: inline, pushes the grid down. */
+	.refine-panel {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+		align-items: start;
+		gap: 36px;
+		max-width: 1100px;
+		margin-inline: auto;
+		padding: 26px 0 30px;
+		border-bottom: 1px solid var(--color-filter);
+	}
+	.refine-panel[hidden] {
+		display: none;
+	}
+	h3 {
+		margin: 0 0 4px;
+		font-size: 13px;
+		font-weight: 400;
+		letter-spacing: 2.5px;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+	.opts {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.opt {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 32px;
+		padding: 4px 0;
+		border: 0;
+		background: transparent;
+		color: var(--color-secondary);
+		font: inherit;
+		font-size: 15px;
+		text-align: left;
+		cursor: pointer;
+	}
+	.opt:hover {
+		color: var(--color-text);
+	}
+	.opt[aria-pressed="true"] {
+		color: var(--color-text);
+		font-weight: 700;
+	}
+	.opt[aria-pressed="true"]::before {
+		content: "";
+		flex: none;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--color-text);
+	}
+	.clear {
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--color-secondary);
+		font: inherit;
+		font-size: 13px;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		cursor: pointer;
+	}
+	.clear:hover {
+		color: var(--color-text);
+	}
+
+	.summary {
+		max-width: 1100px;
+		margin: 14px auto 0;
+		font-size: 13px;
+		letter-spacing: 1.5px;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+	.summary[hidden] {
+		display: none;
+	}
+
+	@media (max-width: 760px) {
+		/* Count and Refine on their own row under the type line. */
+		.flt-meta {
+			flex-basis: 100%;
+			justify-content: space-between;
+		}
+		.refine-panel {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 24px;
+		}
+	}
+
+	.feed {
+		padding-block: 40px 60px;
+	}
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 17px;
+	}
+	.cell[hidden] {
+		display: none;
+	}
+	@media (max-width: 1023px) {
+		.grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 560px) {
+		.grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	.empty {
+		padding-block: 60px;
+		text-align: center;
+		color: var(--color-secondary);
+	}
+	.empty[hidden] {
+		display: none;
+	}
+	.empty a {
+		text-decoration: underline;
+	}
+</style>

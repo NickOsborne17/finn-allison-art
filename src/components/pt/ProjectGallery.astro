@@ -1,0 +1,77 @@
+---
+/**
+ * Portable Text gallery on a project page: a 1300px grid of cropped tiles,
+ * each linked to the full-size file. Columns come from the editor's gallery
+ * settings; tiles take the first image's shape, and each image's focal point
+ * decides what stays visible when cropped.
+ */
+import { Image } from "emdash/ui";
+import { mediaUrl, ptImageToMedia, type PTImageNode } from "../../lib/site";
+
+interface Props {
+	node: { images?: PTImageNode[]; columns?: number };
+}
+
+const { node } = Astro.props;
+const images = (node.images ?? []).filter((img) => img?.asset).map(ptImageToMedia);
+const columns = Math.min(8, Math.max(1, Math.round(node.columns ?? 3)));
+
+const first = images[0];
+const aspect = first?.width && first?.height ? `${first.width} / ${first.height}` : "1 / 1";
+
+// Fewer columns on smaller screens.
+const tablet = columns >= 6 ? 4 : Math.min(columns, 3);
+const mobile = columns >= 6 ? 3 : columns >= 3 ? 2 : 1;
+const tileWidth = Math.ceil(1300 / columns);
+---
+
+{
+	images.length > 0 && (
+		<div
+			class="pt-gallery"
+			style={`--cols: ${columns}; --cols-tablet: ${tablet}; --cols-mobile: ${mobile}; --tile-aspect: ${aspect};`}
+		>
+			{images.map((image) => (
+				<a href={mediaUrl(Astro.locals, image)} class="tile">
+					<Image image={image} sizes={`(max-width: 760px) ${Math.round(100 / mobile)}vw, ${tileWidth}px`} />
+				</a>
+			))}
+		</div>
+	)
+}
+
+<style>
+	.pt-gallery {
+		display: grid;
+		grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+		gap: 8px;
+		width: 100%;
+		max-width: var(--w-wide);
+	}
+	.tile {
+		display: block;
+		aspect-ratio: var(--tile-aspect);
+		border-radius: var(--radius);
+		overflow: hidden;
+		background: var(--color-bar);
+	}
+	.tile :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.3s;
+	}
+	.tile:hover :global(img) {
+		transform: scale(1.03);
+	}
+	@media (max-width: 1023px) {
+		.pt-gallery {
+			grid-template-columns: repeat(var(--cols-tablet), minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 760px) {
+		.pt-gallery {
+			grid-template-columns: repeat(var(--cols-mobile), minmax(0, 1fr));
+		}
+	}
+</style>

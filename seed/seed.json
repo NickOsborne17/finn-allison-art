@@ -1,0 +1,2629 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Finn Allison Art",
+		"description": "Art portfolio of Finn Allison (Yixist): concept art, illustration and narrative work",
+		"author": "Finn Allison"
+	},
+	"settings": {
+		"title": "Finn Allison",
+		"tagline": "Art Portfolio",
+		"timezone": "Europe/London",
+		"social": {
+			"instagram": "https://www.instagram.com/yixist/"
+		}
+	},
+	"collections": [
+		{
+			"slug": "projects",
+			"label": "Projects",
+			"labelSingular": "Project",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"urlPattern": "/gallery/{slug}/",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "sort_order",
+					"label": "Order",
+					"type": "integer",
+					"indexed": true,
+					"defaultValue": 0,
+					"validation": {
+						"min": 0
+					}
+				},
+				{
+					"slug": "thumbnail",
+					"label": "Thumbnail (square crop)",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "body",
+					"label": "Body",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "pdf",
+					"label": "Project PDF (link to it from the body with the address #pdf)",
+					"type": "file",
+					"validation": {
+						"allowedMimeTypes": [
+							"application/pdf"
+						]
+					}
+				}
+			]
+		},
+		{
+			"slug": "site",
+			"label": "Site content",
+			"labelSingular": "Site content",
+			"supports": [
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "logo",
+					"label": "Logo (transparent PNG, sits on a dark circle)",
+					"type": "image"
+				},
+				{
+					"slug": "hero_image",
+					"label": "Home hero image",
+					"type": "image"
+				},
+				{
+					"slug": "portrait",
+					"label": "About portrait",
+					"type": "image"
+				},
+				{
+					"slug": "about_heading",
+					"label": "About heading",
+					"type": "text"
+				},
+				{
+					"slug": "about",
+					"label": "About text",
+					"type": "portableText"
+				},
+				{
+					"slug": "contact_email",
+					"label": "Contact email",
+					"type": "string"
+				},
+				{
+					"slug": "footer_disclaimer",
+					"label": "Footer disclaimer",
+					"type": "text"
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "project_type",
+			"label": "Types",
+			"labelSingular": "Type",
+			"hierarchical": false,
+			"collections": [
+				"projects"
+			],
+			"terms": [
+				{
+					"slug": "3d",
+					"label": "3D"
+				},
+				{
+					"slug": "concept-art",
+					"label": "Concept Art"
+				},
+				{
+					"slug": "graphic-design",
+					"label": "Graphic Design"
+				},
+				{
+					"slug": "illustration",
+					"label": "Illustration"
+				},
+				{
+					"slug": "narrative",
+					"label": "Narrative"
+				},
+				{
+					"slug": "study",
+					"label": "Study"
+				}
+			]
+		},
+		{
+			"name": "project_subject",
+			"label": "Subjects",
+			"labelSingular": "Subject",
+			"hierarchical": false,
+			"collections": [
+				"projects"
+			],
+			"terms": [
+				{
+					"slug": "character",
+					"label": "Character"
+				},
+				{
+					"slug": "object-vehicle",
+					"label": "Object / Vehicle"
+				},
+				{
+					"slug": "other",
+					"label": "Other"
+				},
+				{
+					"slug": "scene-environment",
+					"label": "Scene / Environment"
+				},
+				{
+					"slug": "world-narrative",
+					"label": "World / Narrative"
+				}
+			]
+		},
+		{
+			"name": "project_stage",
+			"label": "Stages",
+			"labelSingular": "Stage",
+			"hierarchical": false,
+			"collections": [
+				"projects"
+			],
+			"terms": [
+				{
+					"slug": "development",
+					"label": "Development"
+				},
+				{
+					"slug": "final-deliverable",
+					"label": "Final Deliverable"
+				},
+				{
+					"slug": "full-project",
+					"label": "Full Project"
+				},
+				{
+					"slug": "study",
+					"label": "Study"
+				},
+				{
+					"slug": "working-concept",
+					"label": "Working Concept"
+				}
+			]
+		},
+		{
+			"name": "project_media",
+			"label": "Media",
+			"labelSingular": "Medium",
+			"hierarchical": false,
+			"collections": [
+				"projects"
+			],
+			"terms": [
+				{
+					"slug": "digital-programs",
+					"label": "Digital"
+				},
+				{
+					"slug": "other-media",
+					"label": "Other Media"
+				},
+				{
+					"slug": "traditional-materials",
+					"label": "Traditional"
+				},
+				{
+					"slug": "writing",
+					"label": "Writing"
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary Navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Gallery",
+					"url": "/gallery/"
+				},
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/#about"
+				}
+			]
+		}
+	],
+	"content": {
+		"site": [
+			{
+				"id": "site-global",
+				"slug": "global",
+				"status": "published",
+				"data": {
+					"title": "Global",
+					"logo": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2025/10/logo.png",
+							"filename": "logo.png",
+							"alt": "Finn Allison"
+						}
+					},
+					"hero_image": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2026/01/DeoraLandscape2025_Thumbnail-scaled.webp",
+							"filename": "DeoraLandscape2025_Thumbnail-scaled.webp"
+						}
+					},
+					"portrait": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2026/03/Self_Portrait-scaled.webp",
+							"filename": "Self_Portrait-scaled.webp",
+							"alt": "Self portrait of Finn Allison"
+						}
+					},
+					"about_heading": "Hello, I’m Finn aka 'Yixist', a storyteller and artist based in London, England.",
+					"about": [
+						{
+							"_type": "block",
+							"_key": "b213",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s212",
+									"text": "I'm currently looking for full time work as a concept artist, illustrator, or visual designer, but am also available for freelance and commission projects of all kinds.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b215",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s214",
+									"text": "As both part of my work and for personal interest, I am fascinated by culture, art, history, science and literature. Particularly, I have a great passion for zoology and the monstrous or misunderstood, and I love to explore speculative evolution and imaginative morphology in my drawings.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b217",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s216",
+									"text": "Please don’t hesitate to get in touch via my socials below, or check out the GALLERY tab above for more examples of my work.",
+									"marks": [
+										"strong"
+									]
+								}
+							]
+						}
+					],
+					"contact_email": "l.f.p.allison@gmail.com",
+					"footer_disclaimer": "All work is my own unless stated otherwise. No AI was used in the creation of these projects."
+				}
+			}
+		],
+		"projects": [
+			{
+				"id": "project-594",
+				"slug": "auckland-museum-marine-reptiles-of-aotearoa-display",
+				"status": "published",
+				"data": {
+					"title": "Auckland Museum — Marine Reptiles of Aotearoa Display",
+					"sort_order": 10,
+					"thumbnail": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2026/11/Gallery.webp",
+							"filename": "Gallery.webp",
+							"alt": "Auckland Museum — Marine Reptiles of Aotearoa Display"
+						}
+					},
+					"body": [
+						{
+							"_type": "image",
+							"_key": "img1",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2026/11/MarineReptile_Final-1-scaled.webp",
+									"filename": "MarineReptile_Final-1-scaled.webp"
+								}
+							}
+						},
+						{
+							"_type": "image",
+							"_key": "img2",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2026/11/Gallery.webp",
+									"filename": "Gallery.webp"
+								}
+							}
+						},
+						{
+							"_type": "image",
+							"_key": "img3",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2026/11/sketchessmall-scaled.webp",
+									"filename": "sketchessmall-scaled.webp"
+								}
+							}
+						},
+						{
+							"_type": "image",
+							"_key": "img4",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2026/11/MarineReptile_Thumbnails-scaled.webp",
+									"filename": "MarineReptile_Thumbnails-scaled.webp"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"project_type": [
+						"concept-art",
+						"illustration"
+					]
+				}
+			},
+			{
+				"id": "project-155",
+				"slug": "auckland-museum-gallery-concepts",
+				"status": "published",
+				"data": {
+					"title": "Auckland Museum — Gallery Concepts",
+					"sort_order": 20,
+					"thumbnail": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2025/10/AM_SharksPaintover_Kelp-scaled.webp",
+							"filename": "AM_SharksPaintover_Kelp-scaled.webp",
+							"alt": "Auckland Museum — Gallery Concepts"
+						}
+					},
+					"body": [
+						{
+							"_type": "image",
+							"_key": "img5",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/AM_SharksPaintover_Kelp-scaled.webp",
+									"filename": "AM_SharksPaintover_Kelp-scaled.webp"
+								}
+							}
+						},
+						{
+							"_type": "block",
+							"_key": "b7",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s6",
+									"text": "These concepts were created on a tight turnaround for an upcoming galleries/exhibitions at Auckland War Memorial Museum.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "img8",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/AM_Gallery2.5-scaled.webp",
+									"filename": "AM_Gallery2.5-scaled.webp"
+								}
+							}
+						},
+						{
+							"_type": "image",
+							"_key": "img9",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/AM_Kina_Barrens2.webp",
+									"filename": "AM_Kina_Barrens2.webp"
+								}
+							}
+						},
+						{
+							"_type": "block",
+							"_key": "b11",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s10",
+									"text": "The below are rough concepts for transitions between two rooms meant to represent the day and the night.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "gallery",
+							"_key": "gal14",
+							"images": [
+								{
+									"_type": "image",
+									"_key": "img12",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/10/Threshold-scaled.webp",
+											"filename": "Threshold-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img13",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/10/Threshold2.5.webp",
+											"filename": "Threshold2.5.webp"
+										}
+									}
+								}
+							],
+							"columns": 2
+						},
+						{
+							"_type": "block",
+							"_key": "b16",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s15",
+									"text": "POTENTIAL SIGNAGE CHANGE — Part of an internal campaign to change museum signage and décor. Not quite a true concept visualisation, I would often complete these quick photo-bashes to help support renewal proposals from the design team.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "img17",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2026/01/Level2Kioskloop-scaled.webp",
+									"filename": "Level2Kioskloop-scaled.webp"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"project_type": [
+						"concept-art"
+					],
+					"project_subject": [
+						"scene-environment"
+					],
+					"project_stage": [
+						"development",
+						"working-concept"
+					],
+					"project_media": [
+						"digital-programs",
+						"other-media"
+					]
+				}
+			},
+			{
+				"id": "project-257",
+				"slug": "true-humans",
+				"status": "published",
+				"data": {
+					"title": "True Humans",
+					"sort_order": 30,
+					"thumbnail": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Deora_Thumbnail-scaled.webp",
+							"filename": "Deora_Thumbnail-scaled.webp",
+							"alt": "True Humans"
+						}
+					},
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b19",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s18",
+									"text": "TRUE HUMANS was the final project of my Bachelor of Design (Hons) Degree at Massey University, a fictional universe that I have revisited in the years since in various ways, one of which was the manga TRUE HUMANS: オーバードライブ, which you can see more about from the gallery.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b21",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s20",
+									"text": "The original setting and worldbuilding document imagines a universe in a future where the human race has split into multiple distinct species, and explores themes of transhumanism, cultural perspective, and existentialism. Projecting scientific prediction and real-life technological advancements into a fictional future, it features my original writing alongside concept art and development.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "img22",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Deora_1-1-scaled.webp",
+									"filename": "Deora_1-1-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "block",
+							"_key": "b25",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s23",
+									"text": "“",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s24",
+									"text": "At the beginning of the 23rd century the Earth was declared beyond saving. Pollution, overcrowding and climate change had taken their toll, and no amount of backpedalling seemed enough to fix it. Experts all agreed: Human extinction was assured in less than three centuries if they continued on the same trajectory. It was clear that something needed to be done.",
+									"marks": [
+										"em"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b27",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s26",
+									"text": "A solution was seen in the stars, and each of the great nations, not to be outdone by their competitors, began their own space colonization initiatives. Populations were drafted, volunteers were screened, and the ‘best and brightest’ were selected for humanity’s next big step.\nAfter a lengthy preparation period, and as the civilisations of the world began to collapse around them, the Arks were completed: Seven enormous and cutting-edge vessels containing the cultural progeny of the nations they would leave behind. Together housing roughly 30% of the global population, these great seed ships left the earth in seven directions, and it seemed to all on the ground they would never be heard of again. To many it was seen as a farce designed to reduce the Earth’s population, while others believed that it was those left behind were doomed, with the ships due to return as soon as the ashes of the world were cold.",
+									"marks": [
+										"em"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b29",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s28",
+									"text": "Regardless of the truth, without interstellar communication or faster than light (FTL) travel, any contact with the ships was limited at best, and the people of Earth watched with growing disinterest as the Arks slowly disappeared into the ether one by one. With the population problem fixed, at least for the time being, the world stabilised, so as soon as the excitement wore off humanity’s gaze returned earthward, and any future in the stars was all but forgotten.\nThose left behind, the ‘Terrans’ as they would later be distinguished, had course corrected just enough to avoid annihilation, but otherwise continued down much the same path. Locked in a stubborn traditionalism that hindered technological and societal progress, they remained bitter, disillusioned, and forever in mourning over Earth’s glory days as they strove to rebuild and restructure after a loss of roughly three fifths of the planets population to not only the Arks, but subsequent war, famine, and disaster. The ‘noble sacrifice’ of those first intrepid colonisers was relegated to history books, as far removed from the daily lives and minds of the common people as the splitting of the atom, several World Wars, or the melting of the polar ice caps.",
+									"marks": [
+										"em"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b31",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s30",
+									"text": "It came as a surprise then when in the late 38th century, some 1500 years since the Arks first left, a craft of unknown origin appeared in the sky over the North Atlantic Desert. The people of Earth braced themselves for first contact, and certainly the lifeforms that stepped off it looked alien, but also altogether too… familiar.",
+									"marks": [
+										"em"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b33",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s32",
+									"text": "The Third Ship had returned.",
+									"marks": [
+										"em"
+									]
+								}
+							],
+							"textAlign": "center"
+						},
+						{
+							"_type": "block",
+							"_key": "b35",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s34",
+									"text": "It was, to the Terrans’ astonishment, an Ark, re-establishing contact after their discovery of FTL travel. What’s more, as diplomatic relations began, Earth learned that they had not been the only recipient of a surprise visit- other Arks too had fulfilled their original purpose, and the scattered embers of Humanity had become roaring flames in the darkness of space. Many of them isolated for over a millennium and fundamentally changed, the myriad shapes of Humanity warily observed their estranged relatives for the first time.\nAmong these new societies were the Deora-Gente Corporation, the United Rukov Federation, and the Servants of the Machine God, as well as countless smaller factions and principalities. Each one now a fully fledged civilization, they also each had their own ideas about the necessary direction of human nature, and had shaped their cultures and their bodies around these ideals. Some, the Terrans even marked in slang, attempting to separate them from themselves: ‘Elves’, ‘Orks’, ‘Dwarves’… Fantastical creatures from stories long ago that even now seemed more plausible than what humanity had supposedly become. Tensions ran high, and the first galactic-scale war seemed inevitable.",
+									"marks": [
+										"em"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b38",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s36",
+									"text": "But, it turned out, the Third Ship had not re-stablished contact purely out of an altruistic desire to know their neighbours- A new threat was gathering in the distant expanse, one that was worth uniting all of humanity to stop, even if it could mean conflict on a scale never before seen. And so, as the diplomatic minefield was begrudgingly navigated, knowledge traded, and a new Universal Treatise negotiated with the intention to protect ‘All of Humanity’, the thought that occupied most people’s mind was singular: What did ‘humanity’ even mean anymore?",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s37",
+									"text": "“",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "img39",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/DeoraLandscape2025Update-scaled.webp",
+									"filename": "DeoraLandscape2025Update-scaled.webp"
+								}
+							},
+							"displayWidth": 1300
+						},
+						{
+							"_type": "image",
+							"_key": "img40",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/RukLandscape2025Update-2-scaled.webp",
+									"filename": "RukLandscape2025Update-2-scaled.webp"
+								}
+							},
+							"displayWidth": 1300
+						},
+						{
+							"_type": "block",
+							"_key": "b42",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s41",
+									"text": "The images above are tweaked versions of concepts from the initial project, which can be viewed in its original entirety below:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b44",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s43",
+									"text": "Some of the very first Brainstorming/Sketches:",
+									"marks": []
+								}
+							],
+							"textAlign": "center"
+						},
+						{
+							"_type": "gallery",
+							"_key": "gal53",
+							"images": [
+								{
+									"_type": "image",
+									"_key": "img45",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/initial-parallels-scaled.webp",
+											"filename": "initial-parallels-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img46",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/faces-scaled.webp",
+											"filename": "faces-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img47",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Dwarfs2-scaled.webp",
+											"filename": "Dwarfs2-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img48",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Dwarfarchitecture-scaled.webp",
+											"filename": "Dwarfarchitecture-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img49",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/brainstorming-scaled.webp",
+											"filename": "brainstorming-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img50",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/sentry-scaled.webp",
+											"filename": "sentry-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img51",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/king-scaled.webp",
+											"filename": "king-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img52",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/umbilical-scaled.webp",
+											"filename": "umbilical-scaled.webp"
+										}
+									}
+								}
+							],
+							"columns": 8
+						},
+						{
+							"_type": "block",
+							"_key": "b55",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s54",
+									"text": "The Project Book:",
+									"marks": []
+								}
+							],
+							"textAlign": "center"
+						},
+						{
+							"_type": "gallery",
+							"_key": "gal77",
+							"images": [
+								{
+									"_type": "image",
+									"_key": "img56",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_03-scaled.jpg",
+											"filename": "Layout2_Page_03-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img57",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_04-scaled.jpg",
+											"filename": "Layout2_Page_04-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img58",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_05-scaled.jpg",
+											"filename": "Layout2_Page_05-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img59",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_06-scaled.jpg",
+											"filename": "Layout2_Page_06-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img60",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_07-scaled.jpg",
+											"filename": "Layout2_Page_07-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img61",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_08-scaled.jpg",
+											"filename": "Layout2_Page_08-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img62",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_09-scaled.jpg",
+											"filename": "Layout2_Page_09-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img63",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_10-scaled.jpg",
+											"filename": "Layout2_Page_10-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img64",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_11-scaled.jpg",
+											"filename": "Layout2_Page_11-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img65",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_12-scaled.jpg",
+											"filename": "Layout2_Page_12-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img66",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_13-scaled.jpg",
+											"filename": "Layout2_Page_13-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img67",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_14-scaled.jpg",
+											"filename": "Layout2_Page_14-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img68",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_15-scaled.jpg",
+											"filename": "Layout2_Page_15-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img69",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_16-scaled.jpg",
+											"filename": "Layout2_Page_16-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img70",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_17-scaled.jpg",
+											"filename": "Layout2_Page_17-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img71",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_18-scaled.jpg",
+											"filename": "Layout2_Page_18-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img72",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_19-scaled.jpg",
+											"filename": "Layout2_Page_19-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img73",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_20-scaled.jpg",
+											"filename": "Layout2_Page_20-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img74",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_21-scaled.jpg",
+											"filename": "Layout2_Page_21-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img75",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_22-scaled.jpg",
+											"filename": "Layout2_Page_22-scaled.jpg"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img76",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Layout2_Page_23-scaled.jpg",
+											"filename": "Layout2_Page_23-scaled.jpg"
+										}
+									}
+								}
+							],
+							"columns": 3
+						},
+						{
+							"_type": "block",
+							"_key": "b82",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "link79",
+									"href": "#pdf"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s78",
+									"text": "You can also download/view the full resolution full PDF ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s80",
+									"text": "here",
+									"marks": [
+										"strong",
+										"link79"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s81",
+									"text": ".",
+									"marks": []
+								}
+							],
+							"textAlign": "center"
+						}
+					],
+					"pdf": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2026/02/True_Humans_Updated_compressed.pdf",
+							"filename": "True_Humans_Updated_compressed.pdf"
+						}
+					}
+				},
+				"taxonomies": {
+					"project_type": [
+						"concept-art"
+					],
+					"project_subject": [
+						"character",
+						"object-vehicle",
+						"scene-environment",
+						"world-narrative"
+					],
+					"project_stage": [
+						"development",
+						"full-project",
+						"working-concept"
+					],
+					"project_media": [
+						"digital-programs",
+						"writing"
+					]
+				}
+			},
+			{
+				"id": "project-176",
+				"slug": "pokemon-autochess-posters",
+				"status": "published",
+				"data": {
+					"title": "Pokémon AutoChess — Update Posters",
+					"sort_order": 40,
+					"thumbnail": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2025/10/6.6_The_Cove_Poster-1-scaled.png",
+							"filename": "6.6_The_Cove_Poster-1-scaled.png",
+							"alt": "Pokémon AutoChess — Update Posters"
+						}
+					},
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b87",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "link84",
+									"href": "https://pokemon-auto-chess.com/"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s83",
+									"text": "Pokémon AutoChess is a fan-made web-browser strategy game enjoyed by thousands of regular players for which I have been creating monthly patch posters. In each poster I am required to show any new Pokémon and items that are added to the game, and so collaborate with the two creators of the game to come up with themes and groupings that fit with any new additions. Once I have an idea of the general idea of a patch, I then work out a scene and narrative to match. You can check out the game ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s85",
+									"text": "here",
+									"marks": [
+										"link84"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s86",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "img88",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/PAC_6.8_Outlaws_Poster_updated-scaled.webp",
+									"filename": "PAC_6.8_Outlaws_Poster_updated-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img89",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/6.7_Supercharged_Poster-scaled.webp",
+									"filename": "6.7_Supercharged_Poster-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img90",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/6.6_The_Cove_Poster-scaled.webp",
+									"filename": "6.6_The_Cove_Poster-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img91",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/6.5_Garden_Party_Poster-scaled.webp",
+									"filename": "6.5_Garden_Party_Poster-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img92",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/6.4_Victory_Road_Poster-scaled.webp",
+									"filename": "6.4_Victory_Road_Poster-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img93",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/6.3_VIP_Poster-scaled.webp",
+									"filename": "6.3_VIP_Poster-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img94",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/6.2_Close_Combat_Poster-scaled.webp",
+									"filename": "6.2_Close_Combat_Poster-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						}
+					]
+				},
+				"taxonomies": {
+					"project_type": [
+						"illustration"
+					],
+					"project_subject": [
+						"character",
+						"scene-environment"
+					],
+					"project_stage": [
+						"final-deliverable"
+					],
+					"project_media": [
+						"digital-programs"
+					]
+				}
+			},
+			{
+				"id": "project-331",
+				"slug": "true-humans-オーバードライブ",
+				"status": "published",
+				"data": {
+					"title": "True Humans: オーバードライブ",
+					"sort_order": 50,
+					"thumbnail": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2025/12/THO36.webp",
+							"filename": "THO36.webp",
+							"alt": "True Humans: オーバードライブ"
+						}
+					},
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b96",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s95",
+									"text": "In 2021 I had the privilege of being awarded the Ministry of Education, Culture, Sports, Science and Technology (MEXT) Research Scholarship by the Japanese Government, and became the first art/design student in New Zealand to be selected under MEXT to undertake postgraduate level study in Japan with all expenses paid. I was also lucky enough to be accepted into the Story Manga faculty at Kyoto Seika University, a highly prestigious art college which has produced some of the most esteemed names in manga (Japanese comics). During the first year and a half I learned fundamentals of traditional manga-making under my supervisor (a master mangaka), planned out a thesis project, and attended classes to learn Japanese language. Unfortunately, internal difficulties within the university including the sudden retirement of my supervisor meant that I did not end up continuing into a full masters degree which would have seen me producing a complete and polished work, but you can see two of the rough pages of the 100-page manga I had written and storyboarded below (read right to left).",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "img97",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/TH36.webp",
+									"filename": "TH36.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img98",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/image-asset-1.webp",
+									"filename": "image-asset-1.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "block",
+							"_key": "b100",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s99",
+									"text": "The story of オーバードライブ (Overdrive) takes place in the same setting developed during my undergraduate final project ‘True Humans’, a science-fiction universe which explores themes around transhumanism, technology, cultural divides, and existentialism/the human condition.",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"taxonomies": {
+					"project_type": [
+						"narrative"
+					],
+					"project_subject": [
+						"world-narrative"
+					],
+					"project_stage": [
+						"development"
+					],
+					"project_media": [
+						"digital-programs",
+						"writing"
+					]
+				}
+			},
+			{
+				"id": "project-356",
+				"slug": "oil-painting-studies",
+				"status": "published",
+				"data": {
+					"title": "Oil Painting Studies",
+					"sort_order": 60,
+					"thumbnail": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Skull1.webp",
+							"filename": "Skull1.webp",
+							"alt": "Oil Painting Studies"
+						}
+					},
+					"body": [
+						{
+							"_type": "image",
+							"_key": "img101",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Study.webp",
+									"filename": "Study.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img102",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Skull1.webp",
+									"filename": "Skull1.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img103",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Man1.webp",
+									"filename": "Man1.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img104",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Cathy.webp",
+									"filename": "Cathy.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "gallery",
+							"_key": "gal108",
+							"images": [
+								{
+									"_type": "image",
+									"_key": "img105",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Asaro.webp",
+											"filename": "Asaro.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img106",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/blue.webp",
+											"filename": "blue.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img107",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Skulll2.webp",
+											"filename": "Skulll2.webp"
+										}
+									}
+								}
+							],
+							"columns": 3
+						}
+					]
+				},
+				"taxonomies": {
+					"project_type": [
+						"study"
+					],
+					"project_subject": [
+						"character"
+					],
+					"project_stage": [
+						"study"
+					],
+					"project_media": [
+						"traditional-materials"
+					]
+				}
+			},
+			{
+				"id": "project-149",
+				"slug": "the-world-of-rivet",
+				"status": "published",
+				"data": {
+					"title": "The World of RIVET",
+					"sort_order": 70,
+					"thumbnail": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Strider_Thumbnail-scaled.webp",
+							"filename": "Strider_Thumbnail-scaled.webp",
+							"alt": "The World of RIVET"
+						}
+					},
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b110",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s109",
+									"text": "RIVET is a personal project surrounding a world that heavily features the themes of mechanical vs biological and man vs nature, set on a planet where humans are the invading aliens, and the flora and fauna have taken an evolutionary path different to that of Earth. It aimed to have steam/deisel-punk aesthetic juxtaposed with that of typically more sci-fi realistic alien biology and speculative evolutionary theory. Many of the characters and creature concepts were first created in my early teenage years, and have been revisited and iterated upon since.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "img111",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/Strider-scaled.webp",
+									"filename": "Strider-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img112",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/hangingshade1-scaled.webp",
+									"filename": "hangingshade1-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "block",
+							"_key": "b114",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s113",
+									"text": "Some scattered concept sketches, primarily exploring alien biology:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "gallery",
+							"_key": "gal122",
+							"images": [
+								{
+									"_type": "image",
+									"_key": "img115",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/creatureheads-scaled.webp",
+											"filename": "creatureheads-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img116",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/creatureandexosuit-scaled.webp",
+											"filename": "creatureandexosuit-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img117",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/hooks-scaled.webp",
+											"filename": "hooks-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img118",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/creaturemouths-scaled.webp",
+											"filename": "creaturemouths-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img119",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/Day29.webp",
+											"filename": "Day29.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img120",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/Skyrays.webp",
+											"filename": "Skyrays.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img121",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/Skyjelly-scaled.webp",
+											"filename": "Skyjelly-scaled.webp"
+										}
+									}
+								}
+							],
+							"columns": 7
+						},
+						{
+							"_type": "block",
+							"_key": "b124",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s123",
+									"text": "Humans are intended to be immediately distinct in this world by their tetrapod (four-limbed) body plan when most creatures on the planet are hexapods (have six limbs).",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "img125",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/Sibilant_hefting_weapon-scaled.webp",
+									"filename": "Sibilant_hefting_weapon-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "block",
+							"_key": "b127",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s126",
+									"text": "The ‘Sybilants’ are the world’s closest thing to a native human-like species, and live in symbiosis with a highly adaptive fungus-like colony organism, which, when cultivated, forms the basis of all of their tools and technology, including the clothes/suits that they wear. Evolving alongside the Sybilants, this symbiote originally became sensitive to the bio-electrical field that many organisms on the planet generate so that it could detect healthy hosts, and later adapted further to keep those hosts alive by reacting to brain synapses and thus responding to the host’s needs. With careful selecting by the Sibilants into myriad strains and forms, the symbiote now functions as a biological computer of sorts, a highly complex modular brain that can be reconfigured and recombined depending on the desired function. Following the arrival of humans and their own technologies, this now includes adapted forms such as guns and other weaponry.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "img128",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/Gun1-scaled.webp",
+									"filename": "Gun1-scaled.webp"
+								}
+							}
+						},
+						{
+							"_type": "image",
+							"_key": "img129",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/Beast-scaled.webp",
+									"filename": "Beast-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img130",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/Fliers-scaled.webp",
+									"filename": "Fliers-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						}
+					]
+				},
+				"taxonomies": {
+					"project_type": [
+						"concept-art"
+					],
+					"project_subject": [
+						"character",
+						"object-vehicle",
+						"world-narrative"
+					],
+					"project_stage": [
+						"development",
+						"working-concept"
+					],
+					"project_media": [
+						"digital-programs"
+					]
+				}
+			},
+			{
+				"id": "project-151",
+				"slug": "yixist-character-avatar",
+				"status": "published",
+				"data": {
+					"title": "Yixist Character Avatar",
+					"sort_order": 80,
+					"thumbnail": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2025/10/Yixist_split_background-scaled.webp",
+							"filename": "Yixist_split_background-scaled.webp",
+							"alt": "Yixist Character Avatar"
+						}
+					},
+					"body": [
+						{
+							"_type": "image",
+							"_key": "img131",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/Yixist_split_background-scaled.webp",
+									"filename": "Yixist_split_background-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "block",
+							"_key": "b133",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s132",
+									"text": "Yixist – An original character for a personal project, experimenting with the idea of creating an avatar for online streaming.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b135",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s134",
+									"text": "“Recently awakened, Yixist is an extradimensional entity and an eldritch embodiment of existentialism. After millennia spent in deep sleep beneath the Pacific Ocean, he has awakened due to the overwhelming amount of existential dread present in the modern day.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b137",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s136",
+									"text": "Despite his intimidating appearance seeks to ease the anxiety of the world in whatever small ways he can so that he can finally get back to sleep.”",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"taxonomies": {
+					"project_type": [
+						"concept-art",
+						"illustration"
+					],
+					"project_subject": [
+						"character"
+					],
+					"project_stage": [
+						"working-concept"
+					],
+					"project_media": [
+						"digital-programs"
+					]
+				}
+			},
+			{
+				"id": "project-366",
+				"slug": "illusionaires",
+				"status": "published",
+				"data": {
+					"title": "Illusionaires",
+					"sort_order": 90,
+					"thumbnail": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Maggie-cal_Girl_Tranformation-scaled.webp",
+							"filename": "Maggie-cal_Girl_Tranformation-scaled.webp",
+							"alt": "Illusionaires"
+						}
+					},
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b143",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s138",
+									"text": "‘Illusionaires’ is a theoretical graphic novel/animation project for which I designed a story, setting, and characters as a personal project and thought exercise. Inspired by the likes of Rebecca Sugar’s ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s139",
+									"text": "Steven Universe",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s140",
+									"text": " and Dana Terrace’s ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s141",
+									"text": "The Owl House",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s142",
+									"text": ", it was born from my desire to see similar visual styles and themes being used to tell stories aimed at a more mature audience. In ‘Illusionaires’, a group of disparate university students in the sleepy town of Poppyfield uncover the hidden and occasionally taboo legacies of their families, discover miraculous powers to manifest their distinct imaginations as illusions (which later gain substance, allowing them to affect reality), and later explore a hidden magical realm of collective dream— all while navigating societal expectations, interpersonal relationships, and the messy journey to understanding one’s self. For all those who have been told to ‘get their head out of the clouds’, or to ‘engage with reality as it is, not as you’d like it to be’, the story intends to explore the power of fantasies, both their positive and negative impacts on our lives, and shine a light on the importance of things such as hope, dreams, whimsy, and escape; things which are so often framed as childish or frivolous in the adult world.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b145",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s144",
+									"text": "Raw Development Sketches:",
+									"marks": [
+										"strong"
+									]
+								}
+							]
+						},
+						{
+							"_type": "gallery",
+							"_key": "gal178",
+							"images": [
+								{
+									"_type": "image",
+									"_key": "img146",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/Faces1-scaled.webp",
+											"filename": "Faces1-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img147",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/raymad-scaled.webp",
+											"filename": "raymad-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img148",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/powerstext-scaled.webp",
+											"filename": "powerstext-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img149",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/raysuit-scaled.webp",
+											"filename": "raysuit-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img150",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/december-scaled.webp",
+											"filename": "december-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img151",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/maggierainbow-scaled.webp",
+											"filename": "maggierainbow-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img152",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/Faces3-scaled.webp",
+											"filename": "Faces3-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img153",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/cass-scaled.webp",
+											"filename": "cass-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img154",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/jayceandco-scaled.webp",
+											"filename": "jayceandco-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img155",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/group-scaled.webp",
+											"filename": "group-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img156",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/rayandcat-scaled.webp",
+											"filename": "rayandcat-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img157",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/cerulean2-scaled.webp",
+											"filename": "cerulean2-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img158",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/cerulean1-scaled.webp",
+											"filename": "cerulean1-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img159",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/monsters3-scaled.webp",
+											"filename": "monsters3-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img160",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/monsters1-scaled.webp",
+											"filename": "monsters1-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img161",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/monsters2-scaled.webp",
+											"filename": "monsters2-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img162",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/butler-scaled.webp",
+											"filename": "butler-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img163",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/jayce2-scaled.webp",
+											"filename": "jayce2-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img164",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/Worldtext-scaled.webp",
+											"filename": "Worldtext-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img165",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/backtattoos-scaled.webp",
+											"filename": "backtattoos-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img166",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/jayce1-scaled.webp",
+											"filename": "jayce1-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img167",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/valoriefam-scaled.webp",
+											"filename": "valoriefam-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img168",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/valoriefam2-scaled.webp",
+											"filename": "valoriefam2-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img169",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/uziangelicweapons-scaled.webp",
+											"filename": "uziangelicweapons-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img170",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/valorie-scaled.webp",
+											"filename": "valorie-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img171",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/valoriefamily-scaled.webp",
+											"filename": "valoriefamily-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img172",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/Faces2-scaled.webp",
+											"filename": "Faces2-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img173",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/magicalgirl1-scaled.webp",
+											"filename": "magicalgirl1-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img174",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/maggie-scaled.webp",
+											"filename": "maggie-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img175",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/magicalgirl3-scaled.webp",
+											"filename": "magicalgirl3-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img176",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/magicalgirl2-scaled.webp",
+											"filename": "magicalgirl2-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img177",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/11/magicalgirlmaggie-scaled.webp",
+											"filename": "magicalgirlmaggie-scaled.webp"
+										}
+									}
+								}
+							],
+							"columns": 8
+						},
+						{
+							"_type": "image",
+							"_key": "img179",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Maggie-cal_Girl_Tranformation-scaled.webp",
+									"filename": "Maggie-cal_Girl_Tranformation-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "block",
+							"_key": "b181",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s180",
+									"text": "Here Maggie, an avid fan of shojo magical girl anime, imagines herself as a heroine from one of her favourite shows in order to call up the power to defeat her foes.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "img182",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/December-scaled.webp",
+									"filename": "December-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "block",
+							"_key": "b184",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s183",
+									"text": "Central character December is fascinated by the occult past of the town of Poppyfield where ‘Illusionaires’ takes place, and embraces the wallflower aesthetic of her small-town upbringing, and so her imagination manifests as more typically ‘witchy’.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b186",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s185",
+									"text": "I firmly believe that media aimed at older audiences, especially those that present as more stylized such as cartoons, do not need to heavily focus on violence, sex and profanity as a way of distinguishing themselves as more ‘adult’, and in fact often come across as crass and immature when they do, leading to a lowering of stakes and emotional impact. Instead, I have observed that many adults enjoy and become deeply invested in animated or stylized media (often that which is marketed towards children) precisely for their typically more hopeful or optimistic outlook on the world, as well as their clean designs and digestible storytelling. While not completely omitting sex and violence as facets of our day-to-day existence, ‘Illusionaires’ seeks to appeal to this older audience not through a focus on being edgy for edginess’s sake, but instead through presenting nuanced interpersonal relationships, complex story, and individual character journeys that adult audiences can relate to.",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"taxonomies": {
+					"project_type": [
+						"illustration"
+					],
+					"project_subject": [
+						"character",
+						"world-narrative"
+					],
+					"project_stage": [
+						"development"
+					],
+					"project_media": [
+						"digital-programs"
+					]
+				}
+			},
+			{
+				"id": "project-221",
+				"slug": "modelling-the-garthim-queen",
+				"status": "published",
+				"data": {
+					"title": "The Garthim Queen",
+					"sort_order": 100,
+					"thumbnail": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Hero_pose.webp",
+							"filename": "Hero_pose.webp",
+							"alt": "The Garthim Queen"
+						}
+					},
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b188",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s187",
+									"text": "In this project, I was given a brief to take the ‘Dark Crystal’ universe and develop a character or creature from an imagined prequel, sequel or remake that incorporated anew genre or twist.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b190",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s189",
+									"text": "Having been given ‘Gothic Horror’ as my starting point I developed a greater visual style, with analogues for a number of Dark crystal characters and peripherals. This culminated in ‘The Garthim Queen’, an original character/monster that is the ruler of the monstrosities seen in the original film.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "img191",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Hero_pose.webp",
+									"filename": "Hero_pose.webp"
+								}
+							}
+						},
+						{
+							"_type": "image",
+							"_key": "img192",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Side_elev-scaled.webp",
+									"filename": "Side_elev-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img193",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Top_elev-scaled.webp",
+									"filename": "Top_elev-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "block",
+							"_key": "b195",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s194",
+									"text": "She claims to have once been a gelfling herself, but was corrupted by ‘the crystal heart’, and she attempts to coax the heroine from her path. hiding behind a porcelain mask while she skulks in the shadows beneath the castle.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "img196",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/Detail_elev-scaled.webp",
+									"filename": "Detail_elev-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img197",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/DSC_0501EDIT-scaled.webp",
+									"filename": "DSC_0501EDIT-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img198",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/DSC_0479EDIT-scaled.webp",
+									"filename": "DSC_0479EDIT-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "block",
+							"_key": "b200",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s199",
+									"text": "The final model was hand sculpted in Super Sculpey.",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"taxonomies": {
+					"project_type": [
+						"3d"
+					],
+					"project_subject": [
+						"character"
+					],
+					"project_stage": [
+						"working-concept"
+					],
+					"project_media": [
+						"other-media",
+						"traditional-materials"
+					]
+				}
+			},
+			{
+				"id": "project-153",
+				"slug": "charcoal-studies",
+				"status": "published",
+				"data": {
+					"title": "Charcoal Studies",
+					"sort_order": 110,
+					"thumbnail": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2025/10/Charcoal2.3-scaled.webp",
+							"filename": "Charcoal2.3-scaled.webp",
+							"alt": "Charcoal Studies"
+						}
+					},
+					"body": [
+						{
+							"_type": "image",
+							"_key": "img201",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/Charcoal2.3-scaled.webp",
+									"filename": "Charcoal2.3-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "image",
+							"_key": "img202",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/10/Charcoal1.1-scaled.webp",
+									"filename": "Charcoal1.1-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						}
+					]
+				},
+				"taxonomies": {
+					"project_type": [
+						"study"
+					],
+					"project_subject": [
+						"character"
+					],
+					"project_stage": [
+						"study"
+					],
+					"project_media": [
+						"traditional-materials"
+					]
+				}
+			},
+			{
+				"id": "project-373",
+				"slug": "the-tin-man",
+				"status": "published",
+				"data": {
+					"title": "The Tin Man",
+					"sort_order": 120,
+					"thumbnail": {
+						"$media": {
+							"url": "https://finnallisonart.com/wp-content/uploads/2025/12/TinMan5-scaled.webp",
+							"filename": "TinMan5-scaled.webp",
+							"alt": "The Tin Man"
+						}
+					},
+					"body": [
+						{
+							"_type": "block",
+							"_key": "b204",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s203",
+									"text": "In a design exercise during my undergraduate degree, we were challenged to translate beloved characters from classic children’s films into darker, grittier universe counterparts. I was allocated a character of my choice from ‘The Wizard of Oz’, and tasked to create a new version of them that would fit into the Mad Max series of films, particularly in the style of the 2015 revisit ‘Fury Road’. After brainstorming ideas for multiple directions, I decided that the Tin Man had some of the most fun potential.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b206",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s205",
+									"text": "In the traditions of the themes of the films, I imagined this Mad Max Tin Man as a character that through warfare or mutation/birth defect has lost many of their extremities and has to be hooked up to an engine at all times to keep their heart beating, introducing a new twist on the classic tin man ‘having no heart’. Over time, this gasoline-powered pacemaker and the Tin Man’s limb prosthetics have been improved and built upon until he appears as I have depicted him: a hulking monstrosity more machine than man.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "img207",
+							"asset": {
+								"$media": {
+									"url": "https://finnallisonart.com/wp-content/uploads/2025/12/TinMan5-scaled.webp",
+									"filename": "TinMan5-scaled.webp"
+								}
+							},
+							"displayWidth": 500
+						},
+						{
+							"_type": "gallery",
+							"_key": "gal211",
+							"images": [
+								{
+									"_type": "image",
+									"_key": "img208",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/10/ref1-scaled.webp",
+											"filename": "ref1-scaled.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img209",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/12/sil1.webp",
+											"filename": "sil1.webp"
+										}
+									}
+								},
+								{
+									"_type": "image",
+									"_key": "img210",
+									"asset": {
+										"$media": {
+											"url": "https://finnallisonart.com/wp-content/uploads/2025/10/development1-scaled.webp",
+											"filename": "development1-scaled.webp"
+										}
+									}
+								}
+							],
+							"columns": 3
+						}
+					]
+				},
+				"taxonomies": {
+					"project_type": [
+						"concept-art"
+					],
+					"project_subject": [
+						"character"
+					],
+					"project_stage": [
+						"working-concept"
+					],
+					"project_media": [
+						"digital-programs"
+					]
+				}
+			}
+		]
+	}
+}

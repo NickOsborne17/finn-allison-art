@@ -1,23 +1,29 @@
-# Node modules and npm
+# build output
+dist/
+
+# dependencies
 node_modules/
-npm-debug.log
-package-lock.json
 
-# Composer dependencies
-/vendor/
+# astro
+.astro/
+.emdash/migrations.json
 
-# OS files
-.DS_Store
-Thumbs.db
-Desktop.ini
+# local data
+data.db
+data.db-*
+uploads/
+.wrangler/
 
-# Temporary files
-*.tmp
-*.temp
-*.swp
-*.swo
-*~
+# logs
+npm-debug.log*
 
-# Environment files
+# environment variables
 .env
 .env.local
+
+# Wrangler local secrets
+.dev.vars
+.dev.vars.*
+
+# macOS
+.DS_Store

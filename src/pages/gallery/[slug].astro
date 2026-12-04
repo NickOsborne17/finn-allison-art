@@ -1,0 +1,274 @@
+---
+import {
+	decodeSlug,
+	getAllTermsForEntries,
+	getEmDashCollection,
+	getEditMeta,
+	getEmDashEntry,
+	getSeoMeta,
+} from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import ProjectImage from "../../components/pt/ProjectImage.astro";
+import ProjectGallery from "../../components/pt/ProjectGallery.astro";
+import { mediaUrl, projectTermLabels, resolvePdfLinks } from "../../lib/site";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: project, error, cacheHint } = await getEmDashEntry("projects", slug);
+if (error) return new Response("Could not load the project", { status: 500 });
+if (!project) return Astro.rewrite("/404");
+
+// Previous / next follow the archive order.
+const all = await getEmDashCollection("projects", {
+	orderBy: { sort_order: "asc" },
+	limit: 200,
+});
+const list = all.entries;
+const index = list.findIndex((p) => p.id === project.id);
+const prev = index > 0 ? list[index - 1] : undefined;
+const next = index >= 0 && index < list.length - 1 ? list[index + 1] : undefined;
+
+const terms = await getAllTermsForEntries("projects", [project.data.id]);
+const tagLine = projectTermLabels(terms.get(project.data.id)).join(" / ");
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(cacheHint);
+	Astro.cache.set(all.cacheHint);
+}
+
+const seo = getSeoMeta(project, {
+	siteUrl: Astro.url.origin,
+	path: `/gallery/${slug}/`,
+	defaultDescription: tagLine || undefined,
+	defaultOgImage: mediaUrl(Astro.locals, project.data.thumbnail),
+});
+
+// In visual-edit mode the value carries edit metadata; render it untouched.
+const rawBody = project.data.body ?? [];
+const body = getEditMeta(rawBody)
+	? rawBody
+	: resolvePdfLinks(rawBody, mediaUrl(Astro.locals, project.data.pdf));
+const components = { type: { image: ProjectImage, gallery: ProjectGallery } };
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	type="article"
+	content={{ collection: "projects", id: project.data.id, slug }}
+>
+	<article class="project">
+		<header class="project-header">
+			<h1 {...project.edit.title}>{project.data.title}</h1>
+			{tagLine && <p class="tags">{tagLine}</p>}
+		</header>
+
+		<div class="container"><hr /></div>
+
+		<div class="project-body" {...project.edit.body}>
+			<PortableText value={body} components={components} />
+		</div>
+
+		<nav class="pnav" aria-label="Projects">
+			{
+				prev ? (
+					<a class="pn" href={`/gallery/${prev.id}/`} rel="prev">
+						<span class="lbl">
+							<span aria-hidden="true">←</span> Previous project
+						</span>
+						<span class="ttl">{prev.data.title}</span>
+					</a>
+				) : (
+					<span class="pn-empty" />
+				)
+			}
+			<a class="all" href="/gallery/">All projects</a>
+			{
+				next ? (
+					<a class="pn pn-next" href={`/gallery/${next.id}/`} rel="next">
+						<span class="lbl">
+							Next project <span aria-hidden="true">→</span>
+						</span>
+						<span class="ttl">{next.data.title}</span>
+					</a>
+				) : (
+					<span class="pn-empty" />
+				)
+			}
+		</nav>
+	</article>
+</Base>
+
+<style>
+	.project {
+		padding-top: 50px;
+	}
+	.project-header {
+		max-width: 750px;
+		margin-inline: auto;
+		padding: 35px var(--gutter);
+		text-align: center;
+	}
+	h1 {
+		font-size: 48px;
+		font-weight: 700;
+		line-height: 1.1;
+		margin-bottom: 12px;
+		overflow-wrap: anywhere;
+	}
+	.tags {
+		font-size: 16px;
+		letter-spacing: 2.5px;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+	hr {
+		height: 2px;
+		margin: 0;
+		border: 0;
+		background: var(--color-text);
+	}
+
+	.project-body {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 35px;
+		padding: 40px var(--gutter) 70px;
+	}
+	/* Text runs at the 800px reading measure. */
+	.project-body > :global(:is(p, blockquote, ul, ol, h2, h3, h4)) {
+		width: 100%;
+		max-width: var(--measure);
+		margin: 0;
+		padding-inline: 25px;
+	}
+	.project-body :global(p) {
+		margin: 0;
+		white-space: pre-line;
+	}
+	/* Quote style = the small italic narrative passages. */
+	.project-body > :global(blockquote) {
+		display: flex;
+		flex-direction: column;
+		gap: 26px;
+		font-size: 13px;
+		font-style: italic;
+		border: 0;
+	}
+	.project-body :global(.has-text-align-center) {
+		text-align: center;
+	}
+	.project-body :global(.has-text-align-right) {
+		text-align: right;
+	}
+	.project-body :global(p a) {
+		color: var(--color-link);
+		font-weight: 700;
+		text-decoration: underline;
+	}
+	.project-body :global(p a:hover) {
+		color: var(--color-text);
+	}
+
+	/* Previous / next: type-only row between two thin rules. */
+	.pnav {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+		align-items: center;
+		gap: 40px;
+		width: calc(100% - 2 * var(--gutter));
+		max-width: 1100px;
+		margin: 0 auto 64px;
+		border-block: 1px solid var(--color-filter);
+	}
+	.pn {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		min-height: 44px;
+		padding-block: 28px;
+	}
+	.pn-next {
+		text-align: right;
+	}
+	.lbl {
+		font-size: 13px;
+		letter-spacing: 2.5px;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+	.ttl {
+		font-size: 24px;
+		font-weight: 700;
+		line-height: 1.25;
+		text-transform: uppercase;
+		color: var(--color-text);
+		overflow-wrap: break-word;
+		transition: color 0.2s;
+	}
+	.pn:hover .ttl,
+	.pn:focus-visible .ttl {
+		color: var(--color-secondary);
+	}
+	.all {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		font-size: 14px;
+		letter-spacing: 2.5px;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+	.all:hover {
+		color: var(--color-text);
+	}
+
+	/* Stacked: previous, next, All projects, each with a rule underneath. */
+	@media (max-width: 760px) {
+		.pnav {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+			border-bottom: 0;
+		}
+		.pnav > * {
+			border-bottom: 1px solid var(--color-filter);
+		}
+		.pn-empty {
+			display: none;
+		}
+		.pn {
+			padding-block: 20px;
+		}
+		.pn-next {
+			text-align: left;
+		}
+		.ttl {
+			font-size: 20px;
+		}
+		.all {
+			order: 3;
+			padding-block: 12px;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.project-body > :global(:is(p, blockquote, ul, ol, h2, h3, h4)) {
+			padding-inline: 0;
+		}
+		h1 {
+			font-size: 34px;
+		}
+		.tags {
+			font-size: 14px;
+			letter-spacing: 2px;
+		}
+	}
+</style>

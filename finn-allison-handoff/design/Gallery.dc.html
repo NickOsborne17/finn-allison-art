@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gallery</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#ffffff;text-decoration:none}a:hover{color:#B2B6BF}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+@media (max-width: 900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 560px){.g3{grid-template-columns:repeat(1,minmax(0,1fr))}}
+.card{position:relative;display:block;aspect-ratio:425/432;border-radius:8px;overflow:hidden;background:#181B1D}
+.card .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:12px;letter-spacing:1px;color:#B2B6BF}
+.card .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center;background:rgba(24,27,29,0.85);opacity:0;transition:opacity .25s}
+.card:hover .ov,.card:focus .ov,.card.is-hover .ov{opacity:1}
+.card h2{margin:0;font-size:28px;line-height:32px;font-weight:700;text-transform:uppercase;color:#ffffff}
+.card p{margin:0;font-size:16px;line-height:1.4;text-transform:uppercase;color:#A2A2A2}
+.fbtn{display:flex;align-items:center;gap:8px;font:inherit;font-size:16px;line-height:1;text-transform:uppercase;color:#ffffff;background:transparent;border:2px solid #181B1D;border-radius:10px;padding:10px 16px 8px;min-height:44px;cursor:pointer}
+.fbtn:hover{background:#181B1D}
+</style>
+</helmet>
+<div style="background: #292B2F; color: #ffffff; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5">
+
+<nav aria-label="Main" style="position: sticky; top: 0; z-index: 5; background: #181B1D; height: 80px; display: flex; align-items: center; justify-content: center; gap: 28px">
+<a href="Gallery.dc.html" style="font-size: 18px; padding: 10px 0 4px; border-bottom: 2px solid transparent">GALLERY</a>
+<a href="Main.dc.html" aria-label="Finn Allison, home" style="flex: none; width: 115px; height: 115px; border-radius: 50%; background: #181B1D; display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 2px; color: #B2B6BF; margin-top: 30px">[LOGO]</a>
+<a href="Main.dc.html#about" style="font-size: 18px; padding: 10px 0 4px; border-bottom: 2px solid transparent">ABOUT</a>
+</nav>
+
+<section aria-label="Filters" style="background: #40444B; padding: 30px 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 15px">
+<button type="button" class="fbtn">All types <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="fbtn">All subjects <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="fbtn">All stages <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="fbtn">All media <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+</section>
+
+<main style="padding: 40px 24px 60px">
+<div class="g3" style="max-width: 1100px; margin: 0 auto">
+<a class="card is-hover" href="Project.dc.html"><div class="ph">[THUMBNAIL 720×720]</div><div class="ov"><h2>Auckland Museum — Marine Reptiles of Aotearoa Display</h2><p>Concept Art, Illustration</p></div></a>
+<a class="card" href="Project.dc.html"><div class="ph">[THUMBNAIL 720×720]<br>Auckland Museum — Gallery Concepts</div><div class="ov"><h2>Auckland Museum — Gallery Concepts</h2><p>Concept Art, Scene / Environment, Development, Working Concept, Digital, Other Media</p></div></a>
+<a class="card" href="Project.dc.html"><div class="ph">[THUMBNAIL 720×720]<br>True Humans</div><div class="ov"><h2>True Humans</h2><p>Concept Art, Character, Object / Vehicle, Scene / Environment, World / Narrative, Development, Full Project, Working Concept, Digital, Writing</p></div></a>
+<a class="card" href="Project.dc.html"><div class="ph">[THUMBNAIL 720×720]<br>Pokémon AutoChess — Update Posters</div><div class="ov"><h2>Pokémon AutoChess — Update Posters</h2><p>Illustration, Character, Scene / Environment, Final Deliverable, Digital</p></div></a>
+<a class="card" href="Project.dc.html"><div class="ph">[THUMBNAIL 720×720]<br>True Humans: オーバードライブ</div><div class="ov"><h2>True Humans: オーバードライブ</h2><p>Narrative, World / Narrative, Development, Digital, Writing</p></div></a>
+<a class="card" href="Project.dc.html"><div class="ph">[THUMBNAIL 720×720]<br>Oil Painting Studies</div><div class="ov"><h2>Oil Painting Studies</h2><p>Study, Character, Traditional</p></div></a>
+<a class="card" href="Project.dc.html"><div class="ph">[THUMBNAIL 720×720]<br>The World of RIVET</div><div class="ov"><h2>The World of RIVET</h2><p>Concept Art, Character, Object / Vehicle, World / Narrative, Development, Working Concept, Digital</p></div></a>
+<a class="card" href="Project.dc.html"><div class="ph">[THUMBNAIL 720×720]<br>Yixist Character Avatar</div><div class="ov"><h2>Yixist Character Avatar</h2><p>Concept Art, Illustration, Character, Working Concept, Digital</p></div></a>
+<a class="card" href="Project.dc.html"><div class="ph">[THUMBNAIL 720×720]<br>Illusionaires</div><div class="ov"><h2>Illusionaires</h2><p>Illustration, Character, World / Narrative, Development, Digital</p></div></a>
+<a class="card" href="Project.dc.html"><div class="ph">[THUMBNAIL 720×720]<br>The Garthim Queen</div><div class="ov"><h2>The Garthim Queen</h2><p>3D, Character, Working Concept, Other Media, Traditional</p></div></a>
+<a class="card" href="Project.dc.html"><div class="ph">[THUMBNAIL 720×720]<br>Charcoal Studies</div><div class="ov"><h2>Charcoal Studies</h2><p>Study, Character, Traditional</p></div></a>
+<a class="card" href="Project.dc.html"><div class="ph">[THUMBNAIL 720×720]<br>The Tin Man</div><div class="ov"><h2>The Tin Man</h2><p>Concept Art, Character, Working Concept, Digital</p></div></a>
+</div>
+</main>
+
+<footer style="background: #181B1D; padding: 40px 24px">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div style="max-width: 240px">
+<p style="margin: 0; font-size: 14px; color: #B2B6BF">Copyright © Finn Allison 2026</p>
+<p style="margin: 0; font-size: 11px; line-height: 1.4; color: #B2B6BF">[Footer disclaimer line from site settings]</p>
+</div>
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="font-size: 16px; color: #B2B6BF">Get in touch:</span>
+<a href="https://www.instagram.com/yixist/" aria-label="Instagram" style="width: 48px; height: 48px; border-radius: 10px; background: #B2B6BF; color: #181B1D; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.5"></circle></svg>
+</a>
+<a href="Main.dc.html#about" aria-label="Email" style="width: 48px; height: 48px; border-radius: 10px; background: #B2B6BF; color: #181B1D; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M3 8l9 6 9-6"></path></svg>
+</a>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
