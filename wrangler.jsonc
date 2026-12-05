@@ -8,6 +8,14 @@
 		{
 			"binding": "DB",
 			"database_name": "finnallisonart",
+			"database_id": "fdae5a55-c885-4441-8368-927462e4d5be",
+		},
+	],
+	// Astro's session store (the Cloudflare adapter binds it as SESSION).
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "f50eadca65c4423c8bc363268c855bc1",
 		},
 	],
 	"r2_buckets": [
