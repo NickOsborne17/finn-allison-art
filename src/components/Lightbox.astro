@@ -1,0 +1,209 @@
+---
+/**
+ * Full-screen image viewer for project pages (PhotoSwipe).
+ *
+ * Opens any `a[data-lightbox]` inside `.project-body`; every image on the page
+ * is one set, so arrows/swipe step through the whole project. The links point
+ * at the full-size file, so without JS they still open the image directly.
+ *
+ * Zoom: mouse wheel, pinch, double-tap/click, drag to pan, the − / % / +
+ * buttons, and the keyboard (+, −, 0 to fit).
+ */
+---
+
+<script>
+	import PhotoSwipeLightbox from "photoswipe/lightbox";
+	import type PhotoSwipe from "photoswipe";
+	import "photoswipe/style.css";
+
+	const ZOOM_STEP = 1.5;
+	const ZOOM_DURATION = 250;
+
+	const icon = (path: string) =>
+		`<svg aria-hidden="true" class="pswp__icn" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+
+	// Zoom by a factor around the centre of the screen, within the slide's limits.
+	function zoomBy(pswp: PhotoSwipe, factor: number) {
+		const slide = pswp.currSlide;
+		if (!slide?.isZoomable()) return;
+		const { min, max } = slide.zoomLevels;
+		const target = Math.min(max, Math.max(min, slide.currZoomLevel * factor));
+		slide.zoomTo(target, { x: pswp.viewportSize.x / 2, y: pswp.viewportSize.y / 2 }, ZOOM_DURATION);
+	}
+
+	function zoomToFit(pswp: PhotoSwipe) {
+		const slide = pswp.currSlide;
+		if (!slide) return;
+		slide.zoomTo(slide.zoomLevels.initial, undefined, ZOOM_DURATION);
+	}
+
+	const lightbox = new PhotoSwipeLightbox({
+		gallery: ".project-body",
+		children: "a[data-lightbox]",
+		pswpModule: () => import("photoswipe"),
+		bgOpacity: 1,
+		wheelToZoom: true,
+		// Fit on open; 100% (actual pixels) on double-click; up to 300% for detail.
+		initialZoomLevel: "fit",
+		secondaryZoomLevel: 1,
+		maxZoomLevel: 3,
+		imageClickAction: "zoom",
+		tapAction: "toggle-controls",
+		doubleTapAction: "zoom",
+		bgClickAction: "close",
+		zoom: false, // replaced by the − / % / + controls below
+		padding: { top: 64, bottom: 64, left: 16, right: 16 },
+		closeTitle: "Close (Esc)",
+		arrowPrevTitle: "Previous image",
+		arrowNextTitle: "Next image",
+		errorMsg: "This image couldn't be loaded.",
+	});
+
+	lightbox.on("uiRegister", () => {
+		const pswp = lightbox.pswp;
+		if (!pswp) return;
+
+		pswp.ui?.registerElement({
+			name: "zoom-out",
+			order: 7,
+			isButton: true,
+			title: "Zoom out (−)",
+			html: icon('<circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-4-4"/>'),
+			onClick: (_e, _el, p) => zoomBy(p, 1 / ZOOM_STEP),
+		});
+
+		pswp.ui?.registerElement({
+			name: "zoom-level",
+			order: 8,
+			isButton: true,
+			title: "Toggle fit / actual size (0)",
+			html: "100%",
+			onClick: (_e, _el, p) => p.currSlide?.toggleZoom(),
+			onInit: (el, p) => {
+				const zoomIn = () => el.parentElement?.querySelector<HTMLButtonElement>(".pswp__button--zoom-in");
+				const zoomOut = () => el.parentElement?.querySelector<HTMLButtonElement>(".pswp__button--zoom-out");
+				const update = () => {
+					const slide = p.currSlide;
+					if (!slide) return;
+					el.textContent = `${Math.round(slide.currZoomLevel * 100)}%`;
+					const zoomable = slide.isZoomable();
+					// Small tolerance: animated zooms land a hair off the limit.
+					const atMax = slide.currZoomLevel >= slide.zoomLevels.max - 0.001;
+					const atMin = slide.currZoomLevel <= slide.zoomLevels.min + 0.001;
+					const inBtn = zoomIn();
+					const outBtn = zoomOut();
+					if (inBtn) inBtn.disabled = !zoomable || atMax;
+					if (outBtn) outBtn.disabled = !zoomable || atMin;
+					el.toggleAttribute("disabled", !zoomable);
+				};
+				p.on("zoomPanUpdate", update);
+				p.on("change", update);
+				p.on("afterInit", update);
+			},
+		});
+
+		pswp.ui?.registerElement({
+			name: "zoom-in",
+			order: 9,
+			isButton: true,
+			title: "Zoom in (+)",
+			html: icon('<circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M20 20l-4-4"/>'),
+			onClick: (_e, _el, p) => zoomBy(p, ZOOM_STEP),
+		});
+
+		// Caption from the figure caption (or alt text) of the clicked image.
+		pswp.ui?.registerElement({
+			name: "caption",
+			order: 9,
+			isButton: false,
+			appendTo: "root",
+			onInit: (el, p) => {
+				el.setAttribute("aria-live", "polite");
+				p.on("change", () => {
+					const text = p.currSlide?.data.element?.dataset.caption ?? "";
+					el.textContent = text;
+					el.hidden = !text;
+				});
+			},
+		});
+
+		// Keyboard: + / − to zoom, 0 to fit. Arrows and Esc are built in.
+		pswp.on("keydown", (event) => {
+			const key = event.originalEvent.key;
+			if (key === "+" || key === "=") zoomBy(pswp, ZOOM_STEP);
+			else if (key === "-" || key === "_") zoomBy(pswp, 1 / ZOOM_STEP);
+			else if (key === "0") zoomToFit(pswp);
+			else return;
+			event.preventDefault();
+		});
+	});
+
+	lightbox.init();
+</script>
+
+<style is:global>
+	/* Site palette for the viewer. Doubled class so it beats photoswipe.css,
+	   which loads after this stylesheet. */
+	.pswp.pswp {
+		--pswp-bg: #181b1d;
+		--pswp-icon-color: #ffffff;
+		--pswp-icon-color-secondary: #181b1d;
+		--pswp-icon-stroke-color: #181b1d;
+		--pswp-icon-stroke-width: 0;
+	}
+	.pswp__button--zoom-in,
+	.pswp__button--zoom-out {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 50px;
+	}
+	.pswp__button--zoom-in .pswp__icn,
+	.pswp__button--zoom-out .pswp__icn {
+		position: static;
+		width: 24px;
+		height: 24px;
+		fill: none;
+		stroke: var(--pswp-icon-color);
+	}
+	.pswp__button--zoom-level {
+		width: auto;
+		min-width: 64px;
+		padding: 0 6px;
+		font: inherit;
+		font-size: 13px;
+		letter-spacing: 1.5px;
+		font-variant-numeric: tabular-nums;
+		color: var(--pswp-icon-color);
+	}
+	.pswp__button:disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+	.pswp__button:focus-visible {
+		outline: 2px solid #ffffff;
+		outline-offset: -4px;
+	}
+	.pswp__caption {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		padding: 14px 20px 18px;
+		font-size: 14px;
+		line-height: 1.4;
+		text-align: center;
+		color: #b2b6bf;
+		pointer-events: none;
+	}
+	.pswp__caption[hidden] {
+		display: none;
+	}
+	/* Hidden with the rest of the UI when the viewer toggles controls. */
+	.pswp--ui-visible .pswp__caption {
+		opacity: 1;
+	}
+	.pswp:not(.pswp--ui-visible) .pswp__caption {
+		opacity: 0;
+	}
+</style>

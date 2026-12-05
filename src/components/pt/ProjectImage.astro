@@ -4,8 +4,8 @@
  *
  * Width comes from the editor's "Display size": the image is shown no wider
  * than that width (500 narrow, 1300 wide). No display size = 750 standard.
- * Wide/full alignment also renders at 1300. Links to the full-size file
- * unless the editor set a link.
+ * Wide/full alignment also renders at 1300. Links to the full-size file,
+ * which opens in the lightbox, unless the editor set a link.
  */
 import { Image } from "emdash/ui";
 import { mediaUrl, ptImageToMedia, type PTImageNode } from "../../lib/site";
@@ -25,12 +25,24 @@ const maxWidth = Math.min(isWide ? WIDE : (node.displayWidth ?? STANDARD), WIDE)
 const custom = typeof node.link === "string" ? { href: node.link } : node.link;
 const href = custom?.href || mediaUrl(Astro.locals, media);
 const blank = custom?.blank === true;
+
+// Without an editor link, the image opens in the lightbox (see Lightbox.astro).
+const lightbox =
+	!custom?.href && node.width && node.height
+		? {
+				"data-lightbox": "",
+				"data-pswp-width": node.width,
+				"data-pswp-height": node.height,
+				"data-caption": node.caption || node.alt || undefined,
+				"aria-label": `View full size${node.alt ? `: ${node.alt}` : ""}`,
+			}
+		: {};
 ---
 
 {
 	node.asset && (
 		<figure class="pt-image" style={`max-width: ${maxWidth}px`}>
-			<a href={href} target={blank ? "_blank" : undefined} rel={blank ? "noopener noreferrer" : undefined}>
+			<a href={href} target={blank ? "_blank" : undefined} rel={blank ? "noopener noreferrer" : undefined} {...lightbox}>
 				<Image image={media} sizes={`(max-width: ${maxWidth + 30}px) 100vw, ${maxWidth}px`} />
 			</a>
 			{node.caption && <figcaption>{node.caption}</figcaption>}
@@ -45,6 +57,9 @@ const blank = custom?.blank === true;
 	}
 	a {
 		display: block;
+	}
+	a[data-lightbox] {
+		cursor: zoom-in;
 	}
 	.pt-image :global(img) {
 		width: 100%;
